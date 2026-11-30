@@ -291,6 +291,15 @@ header{transition:transform .5s cubic-bezier(.2,.8,.2,1)}header.hide{transform:t
 #drawer.open .wi{animation:rvIn .5s cubic-bezier(.2,.8,.2,1) both}#drawer.open .wi:nth-of-type(2){animation-delay:.05s}#drawer.open .wi:nth-of-type(3){animation-delay:.1s}
 .star.on{animation:starPop .45s cubic-bezier(.2,.9,.25,1.3)}@keyframes starPop{40%{transform:scale(1.55) rotate(14deg)}}
 .chip,.ib,.btn{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-color .3s,border-color .3s}
+#player{gap:6px;padding:8px 10px 8px 18px;max-width:calc(100vw - 24px)}
+.pl-main{display:flex;flex-direction:column;min-width:0;max-width:190px;margin-right:6px}.pl-main b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl-main small{font-size:11px;opacity:.7;font-weight:500}
+#player button{font-size:13px;flex:none}#player #pl-rate{width:auto;min-width:44px;border-radius:999px;padding:0 10px;font-size:12px}#player button svg{display:block;margin:auto}
+#pl-menu{position:absolute;bottom:calc(100% + 12px);right:0;width:min(320px,calc(100vw - 24px));max-height:60vh;overflow-y:auto;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:8px;box-shadow:0 20px 50px -14px rgba(14,26,51,.5);animation:toastIn .3s cubic-bezier(.2,.8,.2,1)}
+#pl-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;height:auto;border-radius:12px;padding:9px 12px;text-align:left;background:transparent;font-size:14px;font-weight:600}#pl-menu button small{font-size:11px;color:var(--mu);font-weight:500}#pl-menu button:hover{background:rgba(29,79,158,.10)}#pl-menu button.on{background:rgba(29,79,158,.16)}
+#pl-menu p{margin:6px 10px;font-size:13px;color:var(--mu)}#pl-menu .tip{font-size:11.5px;line-height:1.5;border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.no-tts #listen,.no-tts [data-listen]{display:none}
+@media(max-width:560px){#player{flex-wrap:wrap;justify-content:center;border-radius:26px;padding:12px 12px 10px;row-gap:8px;bottom:12px}.pl-main{flex:1 1 100%;max-width:none;margin:0 6px;text-align:center}}
+html[data-theme] header nav button{white-space:nowrap}
 [hidden]{display:none!important}
 .nc .more{margin-top:auto;padding-top:4px}
 .cv{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#ffffff;width:100%}.cv>img:first-child{width:100%;height:100%;object-fit:cover;display:block}.cv .lg{position:absolute;left:10px;bottom:10px;width:34px;height:34px;border-radius:8px;background:#fff;padding:4px;object-fit:contain}.art .ch .cv{height:100%;aspect-ratio:auto}.cv .chg{position:absolute;right:10px;top:10px;background:#ffffffcc;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600}.cv>svg{width:100%;height:100%;display:block}.nc .cv>svg{height:100%}
@@ -321,7 +330,7 @@ header{transition:transform .5s cubic-bezier(.2,.8,.2,1)}header.hide{transform:t
 
 <main class="wrap" id="app" tabindex="-1"></main>
 <footer><div class="wrap"><div class="fl"><a href="#page-archive">Archive</a><a href="#page-about">About</a><a href="#page-editorial">Editorial policy</a><a href="#page-privacy">Privacy</a><a href="#page-disclaimer">Disclaimer</a><a href="#page-contact">Contact</a></div><p>MONVEX is a news and market-information site. It is not a broker, does not offer trading or investment advice, and prices and AI-written summaries may be delayed or contain errors.</p><p>© 2026 MONVEX</p></div></footer>
-<div id="gtip" role="tooltip" hidden></div><div id="player" hidden><span id="pl-t">Reading</span><button id="pl-pp" aria-label="Pause or resume">⏸</button><button id="pl-x" aria-label="Stop">✕</button></div><button id="top" aria-label="Back to top">↑</button><button id="newbar" hidden>↑ New stories — tap to refresh</button><div id="flash" hidden></div>
+<div id="gtip" role="tooltip" hidden></div><div id="player" hidden><div class="pl-main"><b id="pl-t">Reading</b><small id="pl-s"></small></div><button id="pl-prev" aria-label="Previous"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button><button id="pl-pp" aria-label="Pause or play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button><button id="pl-next" aria-label="Next"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg></button><button id="pl-rate" aria-label="Speed">1×</button><button id="pl-voice" aria-label="Choose voice"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z" fill="currentColor"/></svg></button><button id="pl-x" aria-label="Stop"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button><div id="pl-menu" hidden></div></div><button id="top" aria-label="Back to top">↑</button><button id="newbar" hidden>↑ New stories — tap to refresh</button><div id="flash" hidden></div>
 <div id="scrim"></div>
 <aside id="drawer" aria-label="Watchlist"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Watchlist &amp; saved</h3><button class="ib glow" id="wx">Close</button></div><div id="wlist"></div></aside>
 
@@ -410,12 +419,48 @@ document.addEventListener("mouseout",e=>{if(e.target.closest&&e.target.closest("
 document.addEventListener("focusin",e=>{const g=e.target.closest&&e.target.closest(".gl");if(g)gshow(g)});
 document.addEventListener("focusout",()=>{$("#gtip").hidden=true});
 addEventListener("scroll",()=>{$("#gtip").hidden=true},{passive:true});
-/* listen (browser text-to-speech) */
-const TTS={q:[],i:0,on:false};
-function speak(q){if(!("speechSynthesis" in window)){flash("This browser can’t read aloud");return}stopSpeak();TTS.q=q;TTS.i=0;TTS.on=true;$("#player").hidden=false;$("#pl-pp").textContent="⏸";nextSpeak()}
-function nextSpeak(){if(!TTS.on)return;if(TTS.i>=TTS.q.length)return stopSpeak();$("#pl-t").textContent=TTS.q.length>1?`Reading ${TTS.i+1} of ${TTS.q.length}`:"Reading story";const u=new SpeechSynthesisUtterance(TTS.q[TTS.i]);u.lang="en-IN";const vs=speechSynthesis.getVoices(),v=vs.find(v=>/en[-_]IN/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.onend=()=>{TTS.i++;nextSpeak()};u.onerror=e=>{if(e.error!=="canceled"&&e.error!=="interrupted"){flash("Audio isn’t available on this device");stopSpeak()}};speechSynthesis.speak(u)}
-function stopSpeak(){TTS.on=false;try{speechSynthesis.cancel()}catch(_){}const p=$("#player");if(p)p.hidden=true}
-function briefLines(){const t=NEWS.filter(isFresh).sort((a,b)=>new Date(b.published||0)-new Date(a.published||0)).slice(0,5);return ["MONVEX brief. Here are the top stories right now."].concat(t.map((n,i)=>`Story ${i+1}. ${n.t}. ${n.s}`))}
+/* listen: browser text-to-speech with voice ranking, speech-friendly text, skip/speed/voice controls */
+const TTS={items:[],i:0,k:0,on:false,paused:false,rate:1,voice:""};let ttsTok=0;
+try{TTS.rate=+localStorage.getItem("mvx-rate")||1;TTS.voice=localStorage.getItem("mvx-voice")||""}catch(_){}
+const VOICE_BAD=/compact|espeak|novelty|zarvox|trinoids|whisper|bad news|good news|bubbles|cellos|boing|bells|albert|fred|junior|kathy|organ|ralph|superstar|deranged|hysterical|jester|wobble/i;
+function voiceScore(v){const n=v.name||"",l=(v.lang||"").replace("_","-");if(VOICE_BAD.test(n))return -100;if(!/^en/i.test(l))return -50;let s=20;
+ s+=/en-IN/i.test(l)?14:/en-GB/i.test(l)?10:/en-US/i.test(l)?9:/en-AU/i.test(l)?6:0;
+ if(/natural|neural/i.test(n))s+=40;if(/premium|enhanced|siri/i.test(n))s+=35;if(/online/i.test(n))s+=15;if(/google/i.test(n))s+=22;
+ if(v.localService===false)s+=8;if(/\b(samantha|daniel|karen|moira|tessa|rishi|ava|serena|aria|jenny|neerja|prabhat|libby|sonia|ryan)\b/i.test(n))s+=6;return s}
+function bestVoices(){try{return speechSynthesis.getVoices().filter(v=>voiceScore(v)>0).sort((a,b)=>voiceScore(b)-voiceScore(a))}catch(_){return[]}}
+function pickVoice(){const vs=bestVoices();return vs.find(v=>v.name===TTS.voice)||vs[0]||null}
+function speakable(t){const SP={bn:"billion",b:"billion",m:"million",k:"thousand",tn:"trillion"};
+ return String(t).replace(/https?:\/\/\S+/g,"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"")
+ .replace(/\bS&P\b/g,"S and P").replace(/&/g," and ")
+ .replace(/\$\s?([\d,.]*\d)(?:\s?(trillion|billion|million|thousand|tn|bn|b|m|k)\b)?/gi,(m,n,u)=>n+(u?" "+(SP[u.toLowerCase()]||u):"")+" dollars ")
+ .replace(/₹\s?([\d,.]*\d)(?:\s?(lakh crore|crore|lakh|cr|trillion|billion|million|thousand)\b)?/gi,(m,n,u)=>n+(u?" "+(/^cr$/i.test(u)?"crore":u):"")+" rupees ")
+ .replace(/(\d)\s?%/g,"$1 percent").replace(/%/g," percent")
+ .replace(/(^|[\s(])[-−–]\s?(?=\d)/g,"$1minus ")
+ .replace(/\bU\.S\.|\bUS\b/g,"U S").replace(/\bU\.K\.|\bUK\b/g,"U K")
+ .replace(/\b(ETF|IPO|CEO|FII|FPI)s\b/g,"$1").replace(/\b(ETF|IPO|CEO|CFO|GDP|AI|RBI|SEBI|NSE|BSE|FII|FPI|WTI|SEC|ECB|BOJ|IMF|EU|AP)\b/g,m=>m.split("").join(" "))
+ .replace(/\bvs\.?\s/gi,"versus ").replace(/\be\.g\./gi,"for example").replace(/\bi\.e\./gi,"that is")
+ .replace(/\s+/g," ").trim()}
+function ttsParts(it){return speakable(it.text).replace(/([.!?])\s+(?=[A-Z“"‘'])/g,"$1\n").split("\n").map(x=>x.trim()).filter(Boolean)}
+function ttsStart(items){if(!("speechSynthesis" in window)){flash("This browser can’t read aloud");return}ttsStop();TTS.items=items;TTS.on=true;TTS.paused=false;$("#player").hidden=false;ttsPlay(0)}
+function ttsUI(){const it=TTS.items[TTS.i]||{};$("#pl-t").textContent=it.title||"Reading";$("#pl-s").textContent=TTS.items.length>1?`Part ${TTS.i+1} of ${TTS.items.length}`:"Reading aloud";$("#pl-pp").innerHTML=TTS.paused?'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';$("#pl-rate").textContent=TTS.rate+"×"}
+function ttsPlay(i,k0){if(!TTS.on)return;if(i>=TTS.items.length)return ttsStop();i=Math.max(0,i);TTS.i=i;TTS.k=k0||0;const tok=++ttsTok;try{speechSynthesis.cancel()}catch(_){}ttsUI();
+ const parts=ttsParts(TTS.items[i]);
+ const next=()=>{if(tok!==ttsTok||!TTS.on||TTS.paused)return;if(TTS.k>=parts.length){setTimeout(()=>{if(tok===ttsTok&&TTS.on&&!TTS.paused)ttsPlay(i+1)},TTS.items[i].gap??600);return}
+  const u=new SpeechSynthesisUtterance(parts[TTS.k++]),v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang="en-IN";u.rate=TTS.rate;u.pitch=1;u.onend=next;
+  u.onerror=e=>{if(tok!==ttsTok)return;if(e.error==="canceled"||e.error==="interrupted")return;flash("Audio isn’t available on this device");ttsStop()};speechSynthesis.speak(u)};
+ setTimeout(next,70)}
+function ttsStop(){TTS.on=false;TTS.paused=false;ttsTok++;try{speechSynthesis.cancel()}catch(_){}const p=$("#player");if(p){p.hidden=true;ttsMenu(false)}}
+function stopSpeak(){ttsStop()}
+function ttsToggle(){if(!TTS.on)return;if(TTS.paused){TTS.paused=false;ttsPlay(TTS.i,Math.max(0,TTS.k-1))}else{TTS.paused=true;ttsTok++;try{speechSynthesis.cancel()}catch(_){}ttsUI()}}
+function ttsPrev(){if(TTS.k>2)ttsPlay(TTS.i,0);else ttsPlay(TTS.i-1)}
+function ttsRate(){const r=[1,1.15,1.3,.9],n=r[(r.indexOf(TTS.rate)+1)%r.length];TTS.rate=n;try{localStorage.setItem("mvx-rate",n)}catch(_){}if(TTS.on&&!TTS.paused)ttsPlay(TTS.i,Math.max(0,TTS.k-1));else ttsUI()}
+function ttsMenu(show){const m=$("#pl-menu");if(show===false||(show===undefined&&!m.hidden)){m.hidden=true;return}const vs=bestVoices().slice(0,8),cur=pickVoice();
+ m.innerHTML=(vs.length?vs.map((v,i)=>`<button data-voice="${esc(v.name)}" class="${cur&&cur.name===v.name?"on":""}"><span>${esc(v.name)}</span><small>${esc(v.lang)}${i==0?" · recommended":""}</small></button>`).join(""):`<p>No good English voices were found on this device.</p>`)+`<p class="tip">For the clearest voice: iPhone or Mac — Settings › Accessibility › Spoken Content › Voices, then download an Enhanced or Premium voice. Edge or Chrome also offer natural voices.</p>`;m.hidden=false}
+if("speechSynthesis" in window){try{speechSynthesis.onvoiceschanged=()=>{if(!$("#pl-menu").hidden)ttsMenu(true)}}catch(_){}}else document.body.classList.add("no-tts");
+function briefItems(){const d=new Date(),h=d.getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening",day=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}),byNew=(a,b)=>new Date(b.published||0)-new Date(a.published||0),fr=NEWS.filter(isFresh).sort(byNew),t=(fr.length>=3?fr:NEWS.slice().sort(byNew)).slice(0,5);
+ const items=[{title:"MONVEX brief",text:`${g}. Here is your MONVEX brief for ${day}.`,gap:350}];
+ t.forEach((n,i)=>items.push({title:n.t,text:`${i==0?"First":(i==t.length-1&&t.length>1?"Last":"Next")} story. ${n.t}. ${n.s}`}));
+ items.push({title:"End of brief",text:"That was your MONVEX brief. For the full stories, open them on the site."});return items}
 /* equity mood */
 function mood(){const eq=["SENSEX","NIFTY 50","S&P 500","NASDAQ"].map(n=>MK.find(m=>m[0]==n)).filter(m=>m&&m[4]);if(eq.length<3||!MKUP)return"";const a=eq.reduce((x,m)=>x+m[2],0)/eq.length,up=eq.filter(m=>m[2]>=0).length,pct=(Math.max(-3,Math.min(3,a))+3)/6*100,lab=a>=1?"Upbeat":a>=.3?"Positive":a>-.3?"Calm":a>-1?"Cautious":"Risk-off";
  return `<div class="mood" title="Average move of Sensex, Nifty 50, S&amp;P 500 and Nasdaq. A simple summary of today’s data, not a forecast."><span>Equity mood</span><div class="mbar"><i style="left:${pct.toFixed(0)}%"></i></div><b>${lab}</b><small>${up} of ${eq.length} indices up</small></div>`}
@@ -487,10 +532,16 @@ document.addEventListener("click",e=>{
  const ch=e.target.closest(".chip[data-c]");if(ch){const c=ch.dataset.c;swapView("home:"+c,()=>setCat(c));return}
  {const g=e.target.closest(".gl");if(g){gshow(g);return}$("#gtip").hidden=true}
  if(e.target.closest("#wlist a"))closeDrawer();
- if(e.target.closest("#listen")){speak(briefLines());return}
- const ls=e.target.closest("[data-listen]");if(ls){const n=NEWS.find(x=>x.id==ls.dataset.listen);if(n)speak([n.t+". "+n.s]);return}
- if(e.target.closest("#pl-x")){stopSpeak();return}
- if(e.target.closest("#pl-pp")){const b=$("#pl-pp");if(speechSynthesis.paused){speechSynthesis.resume();b.textContent="⏸"}else{speechSynthesis.pause();b.textContent="▶"}return}
+ if(e.target.closest("#listen")){ttsStart(briefItems());return}
+ const ls=e.target.closest("[data-listen]");if(ls){const n=NEWS.find(x=>x.id==ls.dataset.listen);if(n)ttsStart([{title:n.t,text:n.t+". "+n.s+(n.simple?" In simple words. "+n.simple:"")}]);return}
+ if(e.target.closest("#pl-x")){ttsStop();return}
+ if(e.target.closest("#pl-pp")){ttsToggle();return}
+ if(e.target.closest("#pl-next")){ttsPlay(TTS.i+1);return}
+ if(e.target.closest("#pl-prev")){ttsPrev();return}
+ if(e.target.closest("#pl-rate")){ttsRate();return}
+ if(e.target.closest("#pl-voice")){ttsMenu();return}
+ const vo=e.target.closest("[data-voice]");if(vo){TTS.voice=vo.dataset.voice;try{localStorage.setItem("mvx-voice",TTS.voice)}catch(_){}ttsMenu(false);if(TTS.on&&!TTS.paused)ttsPlay(TTS.i,Math.max(0,TTS.k-1));return}
+ if(!e.target.closest("#pl-menu"))ttsMenu(false);
  if(e.target.closest("#w-new")){newOnly=true;shown=9;home(false);return}
  if(e.target.closest("#w-all")){newOnly=false;wGone=true;home(false);return}
  if(e.target.closest("#w-x")){wGone=true;home(false);return}
